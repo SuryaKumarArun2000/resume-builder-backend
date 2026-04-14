@@ -26,6 +26,10 @@ const resumeSchema = new mongoose.Schema({
 
 const Resume = mongoose.model("Resume", resumeSchema);
 
+app.get("/", (req, res) => {
+  res.send("🚀 Resume Builder Backend is Running");
+});
+
 // 📥 Save Resume
 app.post("/saveResume", async (req, res) => {
   try {
