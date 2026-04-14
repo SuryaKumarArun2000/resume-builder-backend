@@ -5,21 +5,10 @@ const cors = require("cors");
 
 const app = express();
 const DB_URL = process.env.ATLAS_URL;
-console.log("DB_URL", DB_URL);
+
 // Middleware
-app.use(cors());
+app.use(cors({ origin: "*" }));
 app.use(express.json());
-
-// const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
-
-// 🔗 MongoDB Connection
-mongoose.connect(DB_URL)
-  .then(() => console.log("MongoDB Connected ✅"))
-  .catch(err => console.log("DB Error:", err));
 
 // 🧾 Schema
 const resumeSchema = new mongoose.Schema({
@@ -37,7 +26,7 @@ const resumeSchema = new mongoose.Schema({
 
 const Resume = mongoose.model("Resume", resumeSchema);
 
-// 📥 API - Save Resume
+// 📥 Save Resume
 app.post("/saveResume", async (req, res) => {
   try {
     const newResume = new Resume(req.body);
@@ -48,16 +37,7 @@ app.post("/saveResume", async (req, res) => {
   }
 });
 
-// 📤 API - Get latest resume
-// app.get("/getResume", async (req, res) => {
-//   try {
-//     const resume = await Resume.findOne().sort({ _id: -1 }); // latest entry
-//     res.status(200).json(resume);
-//   } catch (error) {
-//     res.status(500).json({ error: "Error fetching data" });
-//   }
-// });
-
+// 📤 Get one resume
 app.get("/getResume/:id", async (req, res) => {
   try {
     const resume = await Resume.findById(req.params.id);
@@ -67,6 +47,7 @@ app.get("/getResume/:id", async (req, res) => {
   }
 });
 
+// 📤 Get all resumes
 app.get("/getResumes", async (req, res) => {
   try {
     const resumes = await Resume.find();
@@ -75,8 +56,18 @@ app.get("/getResumes", async (req, res) => {
     res.status(500).json({ error: "Error fetching resumes" });
   }
 });
-// 🚀 Start Server
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
-});
 
+// 🚀 Connect DB and Start Server
+const PORT = process.env.PORT || 3000;
+
+mongoose.connect(DB_URL)
+  .then(() => {
+    console.log("MongoDB Connected ✅");
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  })
+  .catch(err => {
+    console.log("DB Error:", err);
+  });
