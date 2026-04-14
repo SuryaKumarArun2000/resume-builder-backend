@@ -1,0 +1,12 @@
+Tech	Command
+React (Vite)	npm create vite@latest
+React (CRA)	npx create-react-app
+Node App	npm init -y
+Express	npm install express
+
+mongodb
+user: suryakumararun2000_db_user
+pass: bCCbjEbOMVv3WLB3
+
+mongodb+srv://suryakumararun2000_db_user:aK6K45Wsckx1HcLe@cluster0.lyaahjx.mongodb.net/
+mongodb+srv://suryakumararun2000_db_user:bCCbjEbOMVv3WLB3@cluster0.9egaj02.mongodb.net/?appName=Cluster0
